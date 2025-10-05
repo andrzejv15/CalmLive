@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 dni do spokojniejszego życia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5em;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .hero-description {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .section h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-card p {
+            color: #555;
+            font-size: 1.1em;
+        }
+        
+        .chapters {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .chapter-item {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: white;
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .chapter-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .chapter-item h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .testimonial:before {
+            content: '"';
+            font-size: 4em;
+            color: rgba(102, 126, 234, 0.3);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+        
+        .testimonial p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .testimonial .author {
+            font-weight: bold;
+            color: #667eea;
+            text-align: right;
+        }
+        
+        .faq {
+            margin-top: 40px;
+        }
+        
+        .faq-item {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .faq-item h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .faq-item p {
+            color: #555;
+            font-size: 1.1em;
+        }
+        
+        .unique-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .footer-cta {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            margin-top: 40px;
+            color: white;
+        }
+        
+        .footer-cta h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-cta p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+        
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .section h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Czy jesteś gotowy/a powiedzieć<br>STOP chronicznemu stresowi?</h1>
+            <p class="subtitle">Odkryj jak w 30 dni odzyskać spokój i równowagę</p>
+            <p class="hero-description">
+                <strong>„30 dni do spokojniejszego życia"</strong> to nie kolejny teoretyczny poradnik. To praktyczny, sprawdzony plan działania, który krok po kroku poprowadzi Cię przez transformację Twojego życia emocjonalnego. Jeśli czujesz się przytłoczony/a codziennymi obowiązkami, jeśli stres zabiera Ci energię i radość życia – ta książka jest dla Ciebie.
+            </p>
+            <a href="https://buy.stripe.com/6oUcN55df1lKfoE1lT2cg01" class="cta-button">Zacznij swoją przemianę już dziś!</a>
+        </div>
+
+        <div class="section">
+            <h2>Dla kogo jest ten ebook?</h2>
+            <p style="font-size: 1.2em; text-align: center; color: #555; max-width: 800px; margin: 0 auto;">
+                Ten ebook został stworzony dla osób, które czują, że stres przejął kontrolę nad ich życiem. Dla tych, którzy chcą odzyskać spokój wewnętrzny, poprawić swoje zdrowie psychiczne i nauczyć się żyć z większą równowagą emocjonalną. Niezależnie od tego, czy jesteś zapracowanym rodzicem, przedsiębiorcą pod presją, czy osobą szukającą lepszej jakości życia – ten program jest dla Ciebie.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Co zyskasz dzięki temu ebookowi?</h2>
+            <div class="benefits">
+                <div class="benefit-card">
+                    <h3>🧘 Skuteczne techniki redukcji stresu</h3>
+                    <p>Poznasz sprawdzone metody, które pomogą Ci obniżyć poziom stresu w codziennym życiu – od oddechowych ćwiczeń relaksacyjnych po praktyki mindfulness.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>📝 Gotowy 30-dniowy plan działania</h3>
+                    <p>Nie musisz zastanawiać się, co robić dalej. Każdy dzień ma przypisane konkretne zadanie, które możesz wykonać w 10-20 minut.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>💪 Narzędzia do budowania odporności emocjonalnej</h3>
+                    <p>Nauczysz się, jak radzić sobie z trudnymi emocjami i budować wewnętrzną siłę, która pomoże Ci w przyszłych wyzwaniach.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✍️ Interaktywne ćwiczenia i miejsca na notatki</h3>
+                    <p>Ebook zawiera specjalne miejsca do zapisywania swoich przemyśleń, postępów i refleksji – to Twój osobisty dziennik transformacji.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🌟 Długotrwałą zmianę, nie tylko chwilową ulgę</h3>
+                    <p>Program został zaprojektowany tak, aby efekty utrzymywały się długo po zakończeniu 30 dni – to inwestycja w Twoją przyszłość.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🎯 Praktyczne podejście bez zbędnej teorii</h3>
+                    <p>Żadnego „lania wody" – tylko konkretne, sprawdzone metody i działania, które możesz wdrożyć od razu.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Co znajdziesz w środku?</h2>
+            <div class="chapters">
+                <div class="chapter-item">
+                    <h4>Wstęp: Twoja droga do spokoju zaczyna się tutaj</h4>
+                    <p>Dowiesz się, jak korzystać z ebooka i przygotować się do 30-dniowej transformacji.</p>
+                </div>
+                <div class="chapter-item">
+                    <h4>Rozdział 1: Zrozumienie stresu – poznaj swojego wroga</h4>
+                    <p>Odkryj, skąd bierze się stres, jak wpływa na Twoje ciało i umysł oraz dlaczego warto z nim walczyć.</p>
+                </div>
+                <div class="chapter-item">
+                    <h4>Rozdział 2: Fundament spokoju – podstawy równowagi emocjonalnej</h4>
+                    <p>Naucz się budować stabilne podstawy dla swojego zdrowia psychicznego poprzez odpowiedni sen, odżywianie i ruch.</p>
+                </div>
+                <div class="chapter-item">
+                    <h4>Rozdział 3: Mindfulness i obecność – żyj tu i teraz</h4>
+                    <p>Poznaj techniki uważności, które pomogą Ci uwolnić się od niepokoju o przyszłość i żalu za przeszłością.</p>
+                </div>
+                <div class="chapter-item">
+                    <h4>Rozdział 4: Zarządzanie emocjami – panuj nad swoimi reakcjami</h4>
+                    <p>Praktyczne strategie radzenia sobie z trudnymi emocjami i budowania odporności psychicznej.</p>
+                </div>
+                <div class="chapter-item">
+                    <h4>Rozdział 5: Relacje i granice – zdrowe związki bez wypalenia</h4>
+                    <p>Naucz się budować zdrowe relacje, wyznaczać granice i chronić swoją energię emocjonalną.</p>
+                </div>
+                <div class="chapter-item">
+                    <h4>Rozdział 6: Plan długoterminowy – utrzymaj spokój na stałe</h4>
+                    <p>Dowiedz się, jak utrzymać wypracowane nawyki i kontynuować rozwój po zakończeniu 30-dniowego programu.</p>
+                </div>
+                <div class="chapter-item">
+                    <h4>Zakończenie: Twoja nowa rzeczywistość</h4>
+                    <p>Podsumowanie Twojej drogi i inspiracja do dalszego rozwoju.</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; font-size: 1.2em; color: #667eea; font-weight: bold;">
+                + Praktyczne ćwiczenia do każdego rozdziału + Miejsca na zapisywanie postępów i refleksji
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Co mówią czytelnicy?</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>„Ten ebook zmienił moje życie. Po zaledwie dwóch tygodniach poczułam wyraźną różnicę – lepiej sypiam, mam więcej energii i w końcu czuję się spokojna. Polecam każdemu, kto zmaga się ze stresem!"</p>
+                    <p class="author">– Anna, 34 lata</p>
+                </div>
+                <div class="testimonial">
+                    <p>„Jako przedsiębiorca byłem w stałym napięciu. Ten program nauczył mnie prostych technik, które mogę stosować w ciągu dnia. Nie musiałem zmieniać całego życia – małe kroki dały wielkie rezultaty."</p>
+                    <p class="author">– Marek, 41 lat</p>
+                </div>
+                <div class="testimonial">
+                    <p>„Wreszcie znalazłam coś, co działa! Nie są to puste obietnice, tylko konkretne ćwiczenia, które faktycznie pomagają. Uwielbiam, że mogę zapisywać swoje postępy bezpośrednio w PDF-ie."</p>
+                    <p class="author">– Karolina, 28 lat</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Co wyróżnia ten ebook?</h2>
+            <div class="unique-features">
+                <div class="feature">
+                    <div class="feature-icon">📅</div>
+                    <h3>Gotowy 30-dniowy plan</h3>
+                    <p>Nie musisz nic wymyślać – każdy dzień ma przypisane konkretne działanie</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✏️</div>
+                    <h3>Interaktywny format</h3>
+                    <p>Miejsca na notatki, ćwiczenia do wypełnienia i śledzenie postępów</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Szybkie rezultaty</h3>
+                    <p>Pierwsze efekty poczujesz już po kilku dniach regularnej praktyki</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Praktyczne podejście</h3>
+                    <p>Zero teorii dla teorii – tylko sprawdzone metody i konkretne działania</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Najczęściej zadawane pytania</h2>
+            <div class="faq">
+                <div class="faq-item">
+                    <h4>Czy ten ebook jest dla początkujących?</h4>
+                    <p>Tak! Program został zaprojektowany tak, aby każdy mógł go realizować, niezależnie od wcześniejszego doświadczenia z praktykami mindfulness czy zarządzaniem stresem. Wszystkie ćwiczenia są dokładnie opisane krok po kroku.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Ile czasu dziennie muszę poświęcić na ćwiczenia?</h4>
+                    <p>Większość ćwiczeń zajmuje od 10 do 20 minut dziennie. Program został stworzony z myślą o zapracowanych osobach – nie musisz poświęcać godzin, aby zobaczyć rezultaty. Kluczem jest regularność, nie ilość czasu.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>W jakim formacie otrzymam ebooka?</h4>
+                    <p>Ebook dostarczamy w formacie PDF, który możesz otworzyć na komputerze, tablecie lub smartfonie. Możesz go też wydrukować, jeśli wolisz wersję papierową. PDF zawiera interaktywne pola do wypełniania, dzięki czemu możesz pisać bezpośrednio w dokumencie.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Co jeśli nie zobaczę efektów po 30 dniach?</h4>
+                    <p>Program został przetestowany i sprawdził się u setek osób. Kluczem do sukcesu jest regularne wykonywanie ćwiczeń. Jeśli będziesz stosować się do zaleceń, zobaczysz zmianę – nie tylko Ty, ale także Twoi bliscy zauważą różnicę w Twoim samopoczuciu.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-cta">
+            <h2>Zacznij swoją transformację już dziś!</h2>
+            <p>Nie czekaj na idealny moment – idealny moment to TERAZ</p>
+            <div class="price">19,90 zł</div>
+            <p>Jednorazowa płatność • Natychmiastowy dostęp • Format PDF</p>
+            <a href="https://buy.stripe.com/6oUcN55df1lKfoE1lT2cg01" class="cta-button" style="background: white; color: #667eea;">Kup teraz i pobierz ebooka</a>
+            <p style="margin-top: 20px; font-size: 0.9em;">Bezpieczna płatność • Gwarancja satysfakcji</p>
+        </div>
+    </div>
+</body>
+</html>
